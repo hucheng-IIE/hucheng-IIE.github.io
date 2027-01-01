@@ -1,0 +1,41 @@
+---
+layout: academic
+permalink: /cv/
+title: Curriculum Vitae
+description: "Cheng Hu’s education, research, publications, honors, and patent."
+---
+<article class="cv">
+  <header>
+    <div class="section-heading">
+      <h1><span class="en">Cheng Hu</span><span class="zh">胡成</span></h1>
+      <button id="print-cv" type="button" hidden><span class="en">Print / Save as PDF</span><span class="zh">打印 / 保存为 PDF</span></button>
+    </div>
+    <p class="en">PhD candidate in Cyberspace Security · Beijing, China · Expected graduation in June 2027</p>
+    <p class="zh">网络空间安全专业博士研究生 · 中国北京 · 预计 2027 年 6 月毕业</p>
+    {% include contacts.html %}
+    <p class="print-url"><a href="{{ site.url }}">{{ site.url | downcase }}</a></p>
+  </header>
+  <section>
+    <h2><span class="en">Research Interests</span><span class="zh">研究方向</span></h2>
+    <p class="en">Event forecasting, temporal knowledge graphs, graph representation learning, uncertainty quantification, and reinforcement learning for agents.</p>
+    <p class="zh">事件预测、时序知识图谱、图表示学习、不确定性量化与智能体强化学习。</p>
+  </section>
+  <section>
+    <h2><span class="en">Publications</span><span class="zh">学术论文</span></h2>
+    {% assign papers = site.publications | sort: 'date' | reverse %}
+    {% for paper in papers %}
+      {% include paper.html paper=paper compact=true %}
+    {% endfor %}
+  </section>
+  {% include project.html %}
+  {% include background.html full=true %}
+  <section>
+    <h2><span class="en">Patent</span><span class="zh">专利</span></h2>
+    <p class="en">Zhengbang Wang, <strong>Cheng Hu</strong>, Yang Zhang, et al. Intelligent device for bottle and can classification and recycling. CN215324796U, December 28, 2021.</p>
+    <p class="zh">瓶罐分类回收智能装置，第二发明人。CN215324796U，2021 年 12 月 28 日。</p>
+  </section>
+  <section>
+    <h2><span class="en">Academic Activities</span><span class="zh">学术活动</span></h2>
+    <p><span class="en">2022–2023 · Participant, Fang Class lecture series</span><span class="zh">2022–2023 年，参与“方班”讲堂报告。</span></p>
+  </section>
+</article>
