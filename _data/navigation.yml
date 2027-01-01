@@ -1,25 +1,10 @@
-# main links links
 main:
   - title: "Home"
+    title_zh: "首页"
     url: /
-
   - title: "Publications"
+    title_zh: "论文"
     url: /publications/
-
-#   - title: "Talks"
-#     url: /talks/    
-
-#   - title: "Teaching"
-#     url: /teaching/    
-    
-#   - title: "Portfolio"
-#     url: /portfolio/
-        
-#   - title: "Blog Posts"
-#     url: /year-archive/
-    
-#   - title: "CV"
-#     url: /cv/
-    
-#   - title: "Guide"
-#     url: /markdown/
+  - title: "CV"
+    title_zh: "简历"
+    url: /cv/
