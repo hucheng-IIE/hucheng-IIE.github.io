@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% capture title %}{{ page.title }}{% unless page.url == '/' %} · {{ site.title }}{% endunless %}{% endcapture %}
+  <title>{{ title | escape }}</title>
+  <meta name="description" content="{{ page.description | default: page.summary | default: site.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:type" content="{% if page.collection == 'publications' %}article{% else %}website{% endif %}">
+  {% if page.collection == 'publications' %}
+    <meta name="citation_title" content="{{ page.title | escape }}">
+    {% for name in page.authors %}<meta name="citation_author" content="{{ name | escape }}">
+    {% endfor %}
+    <meta name="citation_publication_date" content="{{ page.date | date: '%Y' }}">
+    <meta name="citation_conference_title" content="{{ page.booktitle | escape }}">
+    <meta name="citation_doi" content="{{ page.doi }}">
+    {% if page.pdf %}<meta name="citation_pdf_url" content="{{ page.pdf }}">{% endif %}
+  {% endif %}
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:description" content="{{ page.description | default: page.summary | default: site.description | escape }}">
+  <meta property="og:image" content="{{ '/images/hc.webp' | absolute_url }}">
+  <link rel="icon" href="{{ '/images/monogram.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script src="{{ '/assets/js/resume-language.js' | relative_url }}"></script>
+</head>
+<body id="top">
+  <div class="site-wrap">
+    <a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳转到正文</span></a>
+    <header class="site-head">
+      <nav aria-label="Navigation">
+        {% for item in site.data.navigation.main %}
+          <a href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% elsif item.url == '/publications/' and page.collection == 'publications' %} aria-current="location"{% endif %}>
+            <span class="en">{{ item.title }}</span><span class="zh">{{ item.title_zh }}</span>
+          </a>
+        {% endfor %}
+      </nav>
+      <button type="button" id="language" hidden>
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="3.7" ry="8.5"/><path d="M1.5 10h17"/>
+        </svg>
+        <span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">English</span>
+      </button>
+    </header>
+    <main id="main">{{ content }}</main>
+    <footer class="site-foot">
+      <span>© {{ site.time | date: '%Y' }} {{ site.author.name }}</span>
+      <a href="#top"><span class="en">Back to top</span><span class="zh">回到顶部</span> ↑</a>
+    </footer>
+  </div>
+</body>
+</html>
