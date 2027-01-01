@@ -1,39 +1,31 @@
 (function () {
-  function setLanguage(language) {
-    var isChinese = language === "zh";
-    document.body.classList.toggle("resume-lang-zh", isChinese);
-    document.documentElement.setAttribute("lang", isChinese ? "zh-CN" : "en");
+  "use strict";
+  var root = document.documentElement;
+  var preference = "resume-language";
 
-    var button = document.querySelector(".resume-language-toggle");
-    if (button) {
-      button.textContent = isChinese ? "English" : "中文";
-      button.setAttribute("aria-pressed", String(isChinese));
-    }
-
-    try {
-      window.localStorage.setItem("resume-language", isChinese ? "zh" : "en");
-    } catch (error) {
-      // Ignore storage errors in private browsing or restricted environments.
-    }
+  function setLanguage(zh) {
+    root.lang = zh ? "zh-CN" : "en";
   }
 
+  // Apply the existing preference before the browser lays out either language.
+  try {
+    setLanguage(localStorage.getItem(preference) === "zh");
+  } catch (_) { /* Storage may be disabled. The toggle still works. */ }
+
   document.addEventListener("DOMContentLoaded", function () {
-    var button = document.querySelector(".resume-language-toggle");
-    if (!button) {
-      return;
-    }
-
-    var savedLanguage = "en";
-    try {
-      savedLanguage = window.localStorage.getItem("resume-language") || "en";
-    } catch (error) {
-      savedLanguage = "en";
-    }
-
-    setLanguage(savedLanguage);
-
-    button.addEventListener("click", function () {
-      setLanguage(document.body.classList.contains("resume-lang-zh") ? "en" : "zh");
+    var toggle = document.getElementById("language");
+    toggle.hidden = false;
+    toggle.addEventListener("click", function () {
+      var zh = root.lang !== "zh-CN";
+      setLanguage(zh);
+      try {
+        localStorage.setItem(preference, zh ? "zh" : "en");
+      } catch (_) { /* Keep the choice in this page. */ }
     });
+    var printButton = document.getElementById("print-cv");
+    if (printButton) {
+      printButton.hidden = false;
+      printButton.addEventListener("click", function () { window.print(); });
+    }
   });
 }());
