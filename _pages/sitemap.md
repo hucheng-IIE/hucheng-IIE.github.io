@@ -1,37 +1,23 @@
 ---
-layout: archive
-title: "Sitemap"
+layout: academic
+title: Sitemap
 permalink: /sitemap/
-author_profile: true
+sitemap: false
 ---
-
-{% include base_path %}
-
-A list of all the posts and pages found on the site. For you robots out there is an [XML version]({{ base_path }}/sitemap.xml) available for digesting as well.
-
-<h2>Pages</h2>
-{% for post in site.pages %}
-  {% include archive-single.html %}
-{% endfor %}
-
-<h2>Posts</h2>
-{% for post in site.posts %}
-  {% include archive-single.html %}
-{% endfor %}
-
-{% capture written_label %}'None'{% endcapture %}
-
-{% for collection in site.collections %}
-{% unless collection.output == false or collection.label == "posts" %}
-  {% capture label %}{{ collection.label }}{% endcapture %}
-  {% if label != written_label %}
-  <h2>{{ label }}</h2>
-  {% capture written_label %}{{ label }}{% endcapture %}
-  {% endif %}
-{% endunless %}
-{% for post in collection.docs %}
-  {% unless collection.output == false or collection.label == "posts" %}
-  {% include archive-single.html %}
-  {% endunless %}
-{% endfor %}
-{% endfor %}
+<div>
+  <h1><span class="en">Sitemap</span><span class="zh">网站地图</span></h1>
+  <section>
+    <h2><span class="en">Cheng Hu</span><span class="zh">胡成</span></h2>
+    <ul>
+      <li><a href="{{ '/' | relative_url }}"><span class="en">Home</span><span class="zh">首页</span></a></li>
+      <li><a href="{{ '/cv/' | relative_url }}"><span class="en">Curriculum Vitae</span><span class="zh">个人简历</span></a></li>
+    </ul>
+  </section>
+  <section>
+    <h2><a href="{{ '/publications/' | relative_url }}"><span class="en">Publications</span><span class="zh">全部论文</span></a></h2>
+    <ul>
+      {% assign publications = site.publications | sort: 'date' | reverse %}
+      {% for paper in publications %}<li><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></li>{% endfor %}
+    </ul>
+  </section>
+</div>

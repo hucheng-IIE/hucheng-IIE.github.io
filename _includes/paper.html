@@ -1,0 +1,44 @@
+{% assign pub = include.paper %}
+{% assign year = pub.date | date: "%Y" %}
+{% assign doi_url = pub.doi | prepend: 'https://doi.org/' %}
+{% assign source_url = pub.paperurl | default: doi_url %}
+<article class="paper" lang="en">
+  <div class="venue">
+    <span>{{ pub.venue }} {{ year }}</span>
+    {% if pub.track %}<span class="track">{{ pub.track }}</span>{% endif %}
+    {% if pub.oral %}<span class="oral"><span class="en">Oral</span><span class="zh" lang="zh-CN">口头报告</span></span>{% endif %}
+  </div>
+  <div class="paper-body">
+    {% if include.detail %}
+      <h1>{{ pub.title | escape }}</h1>
+    {% else %}
+      {% assign level = include.heading | default: "h3" %}
+      <{{ level }} class="paper-title"><a href="{{ source_url | escape }}">{{ pub.title | escape }}</a></{{ level }}>
+    {% endif %}
+    <p class="authors">{% for name in pub.authors %}{% if name == site.author.name %}<strong>{{ name }}</strong>{% else %}<span>{{ name | escape }}</span>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+    {% if include.detail %}
+      <p><em>{{ pub.booktitle | escape }}</em>, pp. {{ pub.pages | replace: '--', '–' }}.</p>
+    {% endif %}
+    {% if include.detail or include.summary %}
+      <p class="summary"><span class="en">{{ pub.summary | escape }}</span><span class="zh" lang="zh-CN">{{ pub.summary_zh | escape }}</span></p>
+    {% endif %}
+    {% unless include.compact %}
+      <div class="resources">
+        <a href="{{ source_url | escape }}"><span class="en">Paper</span><span class="zh" lang="zh-CN">论文</span></a>
+        {% if pub.pdf %}<a href="{{ pub.pdf | escape }}">PDF</a>{% endif %}
+        {% if pub.code %}<a href="{{ pub.code | escape }}"><span class="en">Code</span><span class="zh" lang="zh-CN">代码</span></a>{% endif %}
+        <details class="bib">
+          <summary>BibTeX</summary>
+          <pre tabindex="0"><code>@inproceedings&#123;{{ pub.bibkey }},
+  title = &#123;{{ pub.title | escape }}},
+  author = &#123;{{ pub.authors | join: " and " | escape }}},
+  booktitle = &#123;{{ pub.booktitle | escape }}},
+  year = &#123;{{ year }}},
+  pages = &#123;{{ pub.pages }}},
+  doi = &#123;{{ pub.doi }}}
+}</code></pre>
+        </details>
+      </div>
+    {% endunless %}
+  </div>
+</article>

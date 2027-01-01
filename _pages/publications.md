@@ -1,18 +1,16 @@
 ---
-layout: archive
-title: "Selected Publications"
+layout: academic
+title: Publications
+description: "Papers, source code, and BibTeX citations for Cheng Hu’s research on event prediction and graph learning."
 permalink: /publications/
-author_profile: true
 ---
-
-{% if author.googlescholar %}
-  You can also find my articles on <u><a href="{{author.googlescholar}}">my Google Scholar profile</a>.</u>
-{% endif %}
-
-Below is a selected list of my recent publications in event prediction, temporal knowledge graphs, and graph representation learning.
-
-{% include base_path %}
-
-{% for post in site.publications reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+<div class="publications">
+  <div class="section-heading">
+    <h1><span class="en">Publications</span><span class="zh">全部论文</span></h1>
+    <a href="{{ site.author.googlescholar | escape }}">Google Scholar ↗</a>
+  </div>
+  {% assign papers = site.publications | sort: 'date' | reverse %}
+  {% for paper in papers %}
+    {% include paper.html paper=paper summary=true heading="h2" %}
+  {% endfor %}
+</div>
